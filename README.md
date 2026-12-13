@@ -34,3 +34,12 @@ A real Jev smoke verification is recorded in [docs/live-verification.json](docs/
 ## Offline review example
 
 Run `npm run demo:review` after installation to inspect synthetic WooCommerce findings, approve one category correction and one duplicate proposal, and see the exact CSV update. The duplicate proposal remains unexecuted; the example neither calls Jev nor modifies a store.
+
+
+## Mise à jour / Update / Actualización
+
+L’import refuse un CSV de plus de 2 Mo UTF-8 avant la lecture des colonnes et la comparaison des produits.
+
+Bound WooCommerce CSV imports before parsing and product comparisons.
+
+Limitar las importaciones CSV de WooCommerce antes de analizar y comparar productos.

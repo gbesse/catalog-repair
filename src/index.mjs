@@ -7,6 +7,9 @@ import {fingerprint} from '@gbesse/decisionpacks';
 const ensure=(ok,m)=>{if(!ok)throw Error(m);};
 const norm=s=>String(s).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
 export async function importCatalog(content,name='catalog.csv'){
+ const rawSize = typeof content === 'string' ? Buffer.byteLength(content,'utf8') : content?.byteLength;
+ ensure(Number.isSafeInteger(rawSize) && rawSize <= 2_000_000,
+   'CSV trop volumineux / CSV too large / CSV demasiado grande');
  const document=await extract({name,format:'csv',content});
  ensure(document.rows.length<=300,'Maximum 300 catalog rows per review');
  const columns=Object.keys(document.rows[0]?.fields??{});ensure(['ID','Name','Categories'].every(k=>columns.includes(k)),'WooCommerce ID, Name and Categories columns required');
